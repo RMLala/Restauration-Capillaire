@@ -10,6 +10,10 @@ on:
       - '.github/workflows/android-release.yml'
   workflow_dispatch:
 
+concurrency:
+  group: android-release-api29
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -38,7 +42,9 @@ jobs:
         run: |
           set -euo pipefail
           STORE_PASS="$(openssl rand -hex 24)"
-          KEY_PASS="$(openssl rand -hex 24)"
+          KEY_PASS="$STORE_PASS"
+          echo "::add-mask::$STORE_PASS"
+          echo "::add-mask::$KEY_PASS"
           echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/restauration-capillaire-release.jks" >> "$GITHUB_ENV"
           echo "ANDROID_KEYSTORE_PASSWORD=$STORE_PASS" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
