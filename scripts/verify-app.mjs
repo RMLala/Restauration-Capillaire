@@ -35,4 +35,8 @@ assert.ok(script.includes('mergeCloudState(s)'), 'Backup restore must merge inst
 assert.ok(html.toLowerCase().includes('minoxidil'), 'Complementary medical guidance must remain available.');
 assert.ok(html.toLowerCase().includes('nutrition'), 'Nutrition guidance must remain available.');
 assert.ok(script.includes('Jean 11:25'), 'Biblical content must remain available.');
+assert.ok(html.includes('Cloud AppForge V3'), 'AppForge cloud status must be visible.');
+assert.ok(html.includes('licenseStatus') && html.includes('CAPILLAIRE'), 'Pending product registration must be disclosed.');
+assert.ok(!html.includes('cloudEndpoint') && !html.includes('cloudSecret'), 'The app must not request manual cloud credentials.');
+assert.ok(html.includes('Made in Madagascar') && html.includes('lalainaadclick@gmail.com'), 'About and support information must be present.');
 console.log('PASS: 15 individualized illustrations, local storage, snapshots, audio/photo, backup merge, and core content.');
