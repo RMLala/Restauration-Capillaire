@@ -1,31 +1,34 @@
 # Vérification de la version 1.0.5
 
-## Contrôles automatisés du dépôt
-- [x] HTML autonome et asset Android conservés identiques.
-- [x] 15 affirmations préchargées et identifiants uniques.
-- [x] Une illustration locale distincte et une légende par affirmation.
-- [x] Migration des illustrations génériques précédemment enregistrées.
-- [x] Stockage local IndexedDB et création de copies internes.
-- [x] Export JSON incluant les blobs audio et import avec reconstruction des blobs.
-- [x] Restauration par fusion, sans remplacement global de l'état local.
-- [x] Fonctions source du studio vocal et du journal photo présentes.
-- [x] Vérification JavaScript Node et test de non-régression avant compilation.
-- [ ] Build Release signé, versionCode 5 / versionName 1.0.5, minSdk 29 : attente du workflow.
+## Vérifications automatisées réussies
+- [x] HTML autonome et asset Android strictement identiques.
+- [x] Syntaxe JavaScript validée par Node.
+- [x] 15 affirmations initiales, identifiants uniques et 15 illustrations locales distinctes.
+- [x] Migration des anciennes illustrations génériques.
+- [x] Studio vocal, sélection photo, sauvegarde locale IndexedDB et copies internes présents.
+- [x] Export/import JSON avec reconstruction des blobs audio ; les données base64 temporaires sont retirées après import.
+- [x] Restauration par fusion sans remplacement global de l'état local.
+- [x] Écran obligatoire de licence, essai 168 h, activation par code, vérification Worker et validation locale ECDSA.
+- [x] Tolérance hors ligne 48 h, revalidation au retour en ligne/reprise et mode consultation seule.
+- [x] Synchronisation D1 opt-in, révisions, empreintes et traitement explicite des conflits.
+- [x] R2 pièces jointes séparées et désactivées par défaut ; aucune pièce jointe n'est envoyée dans le snapshot D1.
+- [x] Build Release réussi via GitHub Actions.
+- [x] APK : package com.restaurationcapillaire.foisuivi, versionCode 5, versionName 1.0.5, minSdk 29, targetSdk 35.
+- [x] Signature APK v2 vérifiée, un signataire ; certificat SHA-256 19da9112b320b4e2513a8ee642be9bcd538a4a51748a3f709b21a84361b4afe1.
+- [x] Secrets de signature existants chargés sans changement.
+- [x] Archive APK/HTML/sources/checksums produite et testée (ZIP sans erreur).
 
-## Contrôles qui exigent encore un environnement réel
-- [ ] Installation et lancement sur téléphone Android 10+.
-- [ ] Autorisation microphone, enregistrement, lecture et arrêt en arrière-plan.
-- [ ] Sélection et conservation de photos locales.
-- [ ] Export vers le gestionnaire de fichiers Android puis import sur une installation propre.
-- [ ] Restauration locale après fermeture forcée et redémarrage.
-- [ ] Vérification de la mémoire disponible avec plusieurs photos et longs enregistrements.
-- [ ] Test du HTML autonome dans un navigateur mobile.
+## Contrôles réels encore requis
+- [ ] Enregistrer et activer CAPILLAIRE dans le Worker ; le produit n'est pas encore déclaré dans le Worker.
+- [ ] Démarrer un vrai essai 7 jours et vérifier l'expiration côté serveur.
+- [ ] Tester une activation par code valide et un code invalide.
+- [ ] Tester le renouvellement du jeton Cloud et la synchronisation D1 sur une licence active.
+- [ ] Tester conflit de révision et fusion sur deux installations réelles.
+- [ ] Synchronisation des pièces jointes R2 : non intégrée dans cette version.
+- [ ] PIN 4 chiffres et biométrie : non intégrés dans cette version.
+- [ ] Installer l'APK sur téléphone Android 10+ et tester le lancement, la navigation et la conservation des données.
+- [ ] Tester permission microphone, enregistrement, lecture et arrêt.
+- [ ] Tester import photo, export/import JSON, restauration après fermeture forcée et redémarrage.
+- [ ] Tester le HTML autonome dans un navigateur mobile.
 
-## Blocage AppForge V3
-- [ ] Enregistrement de CAPILLAIRE dans le Worker.
-- [ ] Contrat de réponse Worker validé pour config, activation et statut.
-- [ ] Écran d'activation, essai de 168 heures, vérification du statut et tolérance hors ligne de 48 heures.
-- [ ] Mode consultation seule après expiration.
-- [ ] Tests réels d'activation et de synchronisation Cloud.
-
-La version 1.0.5 ne doit pas être déclarée finale tant que les contrôles réels et le parcours AppForge V3 ne sont pas validés. Aucun test appareil n'est revendiqué par ce fichier.
+Conclusion : la compilation, les contrôles source et la signature sont confirmés. La version n'est pas encore certifiée fonctionnellement sur appareil ni intégralement AppForge V3 tant que les points ci-dessus ne sont pas validés.
