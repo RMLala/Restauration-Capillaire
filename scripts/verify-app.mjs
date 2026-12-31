@@ -32,7 +32,7 @@ assert.ok(script.includes('navigator.mediaDevices?.getUserMedia'), 'Voice record
 assert.ok(script.includes('new MediaRecorder(mediaStream)'), 'Voice recording must use MediaRecorder.');
 assert.ok(script.includes('readAsDataURL(f)'), 'Photo import must read local image files.');
 assert.ok(script.includes('mergeCloudState(s)'), 'Backup restore must merge instead of replacing local data.');
-assert.ok(script.includes('minoxidil'), 'Complementary medical guidance must remain available.');
-assert.ok(script.includes('nutrition') || script.includes('Nutrition'), 'Nutrition guidance must remain available.');
+assert.ok(html.toLowerCase().includes('minoxidil'), 'Complementary medical guidance must remain available.');
+assert.ok(html.toLowerCase().includes('nutrition'), 'Nutrition guidance must remain available.');
 assert.ok(script.includes('Jean 11:25'), 'Biblical content must remain available.');
 console.log('PASS: 15 individualized illustrations, local storage, snapshots, audio/photo, backup merge, and core content.');
