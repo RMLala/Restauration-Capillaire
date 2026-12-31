@@ -63,7 +63,7 @@ assert.ok(html.includes('id="pinGate"') && html.includes('id="pinNew"') && html.
 assert.ok(script.includes("PIN_KEY='appforge-local-pin-v1'") && script.includes("name:'PBKDF2'") && script.includes('iterations=120000'), 'PIN must be salted and derived with PBKDF2, not stored in plaintext.');
 assert.ok(script.includes('failedAttempts') && script.includes('lockUntil'), 'PIN retries must be throttled.');
 assert.ok(script.includes('window.NativeAuth.authenticateBiometric') && script.includes('onNativeBiometricResult'), 'Biometric unlock must be wired to the native bridge.');
-assert.ok(java.includes('extends FragmentActivity') && java.includes('new BiometricPrompt') && java.includes('new AuthBridge()'), 'Android native biometric prompt and bridge must be present.');
-assert.ok(gradle.includes('androidx.biometric:biometric:1.1.0') && manifest.includes('android.permission.USE_BIOMETRIC'), 'Android biometric dependency and permission must be present.');
+assert.ok(java.includes('extends Activity') && java.includes('android.hardware.biometrics.BiometricPrompt') && java.includes('new AuthBridge()') && java.includes('FingerprintManager'), 'Native Android biometric prompt and bridge must be present.');
+assert.ok(!gradle.includes('androidx.biometric:biometric') && manifest.includes('android.permission.USE_BIOMETRIC'), 'Native biometric integration must not add conflicting Kotlin dependencies.');
 assert.ok(!html.includes('localStorage'), 'App data and license/PIN records must not use localStorage.');
 console.log('PASS: illustrations, IndexedDB, backups, AppForge V3 licensing, D1 sync, 48h offline, read-only, PIN, and biometrics.');
