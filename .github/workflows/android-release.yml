@@ -47,7 +47,7 @@ jobs:
           from pathlib import Path
           import re
           html = Path("app/src/main/assets/index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script>([\\s\\S]*?)</script>", html)
+          scripts = re.findall(r"<script>([\s\S]*?)</script>", html)
           assert len(scripts) == 1, f"Expected one inline script, found {len(scripts)}"
           assert "local-backup:" in scripts[0] and "NativeBackup.saveBackup" in scripts[0]
           Path("/tmp/restauration-capillaire-inline.js").write_text(scripts[0], encoding="utf-8")
