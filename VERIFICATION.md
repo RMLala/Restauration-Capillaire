@@ -20,6 +20,7 @@
 - [x] APK : package com.restaurationcapillaire.foisuivi, versionCode 5, versionName 1.0.5, minSdk 29, targetSdk 35.
 - [x] Signature APK v2 vérifiée, un signataire ; certificat SHA-256 19da9112b320b4e2513a8ee642be9bcd538a4a51748a3f709b21a84361b4afe1.
 - [x] Secrets de signature existants chargés sans changement.
+- [x] Compatibilité de mise à jour v1.0.4 vérifiée : applicationId et certificat identiques ; IndexedDB conserve DB_NAME=foi-suivi-db, DB_VERSION=1 et STORE=items. Les données locales sont conservées lors d’une mise à jour directe de la v1.0.4 vers la v1.0.5.
 - [x] Archive APK/HTML/sources/checksums produite et testée (ZIP sans erreur).
 - [x] Archive source contient gradlew, gradle-wrapper.jar et gradle-wrapper.properties (Gradle 8.9) ; intégrité ZIP vérifiée.
 - [x] Tests dynamiques locaux : chiffrement/déchiffrement AES-GCM, rejet d’une phrase secrète erronée, validation ECDSA, rejet d’une signature altérée et d’un autre identifiant d’installation.
