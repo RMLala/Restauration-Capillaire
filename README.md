@@ -14,6 +14,7 @@ Application Android WebView (API 29+) et HTML autonome.
 - Écran obligatoire au premier lancement : « Essai gratuit de 7 jours » ou « J’ai un code de licence ».
 - Appels Worker : GET /v1/config, POST /v1/trial, POST /v1/activate, POST /v1/status et POST /v1/cloud/token.
 - Vérification locale de la signature ECDSA de la preuve de licence.
+- PIN local à 4 chiffres, dérivé par PBKDF2 avec sel ; le code n’est jamais stocké ni envoyé. Déverrouillage biométrique natif Android lorsque disponible.
 - Tolérance hors ligne de 48 heures depuis la dernière vérification valide.
 - Après expiration ou au-delà de la tolérance hors ligne : consultation seule ; consultation, export et restauration locale restent disponibles.
 - Identifiant produit prévu : CAPILLAIRE. Il doit être enregistré et activé dans le Worker avant de pouvoir démarrer un essai ou activer une licence.
