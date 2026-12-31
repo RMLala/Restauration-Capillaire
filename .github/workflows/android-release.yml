@@ -104,7 +104,7 @@ jobs:
           test -s gradlew
           test -s gradle/wrapper/gradle-wrapper.jar
           test -s gradle/wrapper/gradle-wrapper.properties
-          zip -qr release-output/Restauration-Capillaire-1.0.5-Android-Source-API29.zip . -x '.git/*' '.gradle/*' 'app/build/*' 'release-output/*' '.idea/*' '*.iml'
+          find . -type f ! -path './.git/*' ! -path './.gradle/*' ! -path './app/build/*' ! -path './release-output/*' ! -path './.idea/*' ! -name '*.iml' -print | zip -q -@ release-output/Restauration-Capillaire-1.0.5-Android-Source-API29.zip
           unzip -tq release-output/Restauration-Capillaire-1.0.5-Android-Source-API29.zip
           unzip -l release-output/Restauration-Capillaire-1.0.5-Android-Source-API29.zip | grep -q 'gradle/wrapper/gradle-wrapper.jar'
           sha256sum release-output/*.apk release-output/*.html release-output/*.zip > release-output/SHA256SUMS.txt
