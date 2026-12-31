@@ -8,6 +8,7 @@ on:
       - 'scripts/**'
       - '*.gradle'
       - 'index.html'
+      - 'VERIFICATION.md'
       - 'gradle.properties'
       - '.github/workflows/android-release.yml'
   workflow_dispatch:
