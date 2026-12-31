@@ -6,6 +6,7 @@ on:
     paths:
       - 'app/**'
       - '*.gradle'
+      - 'index.html'
       - 'gradle.properties'
       - '.github/workflows/android-release.yml'
   workflow_dispatch:
@@ -36,6 +37,23 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
+      - name: Validate standalone HTML and compile Android sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          cmp -s index.html app/src/main/assets/index.html
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("app/src/main/assets/index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script>([\\s\\S]*?)</script>", html)
+          assert len(scripts) == 1, f"Expected one inline script, found {len(scripts)}"
+          assert "local-backup:" in scripts[0] and "NativeBackup.saveBackup" in scripts[0]
+          Path("/tmp/restauration-capillaire-inline.js").write_text(scripts[0], encoding="utf-8")
+          PY
+          node --check /tmp/restauration-capillaire-inline.js
+          gradle --no-daemon assembleDebug
 
       - name: Load persistent release signing key from GitHub Secrets
         shell: bash
