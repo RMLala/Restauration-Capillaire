@@ -2,7 +2,7 @@ name: Android Release API 29
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'fix/**']
     paths:
       - 'app/**'
       - '*.gradle'
@@ -53,6 +53,7 @@ jobs:
           Path("/tmp/restauration-capillaire-inline.js").write_text(scripts[0], encoding="utf-8")
           PY
           node --check /tmp/restauration-capillaire-inline.js
+          node scripts/verify-app.mjs
           gradle --no-daemon assembleDebug
 
       - name: Load persistent release signing key from GitHub Secrets
