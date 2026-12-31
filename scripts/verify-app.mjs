@@ -41,4 +41,12 @@ assert.ok(html.includes('Cloud AppForge V3'), 'AppForge cloud status must be vis
 assert.ok(html.includes('licenseStatus') && html.includes('CAPILLAIRE'), 'Pending product registration must be disclosed.');
 assert.ok(!html.includes('cloudEndpoint') && !html.includes('cloudSecret'), 'The app must not request manual cloud credentials.');
 assert.ok(html.includes('Made in Madagascar') && html.includes('lalainaadclick@gmail.com'), 'About and support information must be present.');
-console.log('PASS: 15 individualized illustrations, local storage, snapshots, audio/photo, backup merge, and core content.');
+assert.ok(html.includes('Essai gratuit de 7 jours') && html.includes('J’ai un code de licence'), 'First launch must require one of the two license choices.');
+assert.ok(script.includes("APPFORGE_API='https://appforge-license-api.lalainaadclick.workers.dev'") && script.includes("APPFORGE_PRODUCT='CAPILLAIRE'"), 'AppForge Worker and product ID must be configured.');
+assert.ok(script.includes("'/v1/trial'") && script.includes("'/v1/activate'") && script.includes("'/v1/status'"), 'Trial, activation, and status routes must be connected.');
+assert.ok(script.includes('OFFLINE_GRACE_MS=48*60*60*1000'), 'Offline grace must be exactly 48 hours.');
+assert.ok(script.includes('verifyAppforgeProof') && script.includes('crypto.subtle.verify'), 'Signed license proof must be verified locally.');
+assert.ok(script.includes("mode==='readonly'") && script.includes('save(allowRecovery=false)'), 'Expired/offline state must block writes while allowing recovery saves.');
+assert.ok(script.includes("await load()"), 'Local app data must load only after license access is resolved.');
+assert.ok(html.includes('readOnlyBanner') && html.includes('licenseGate'), 'License gate and read-only notice must be present.');
+console.log('PASS: illustrations, local storage, audio/photo, backup merge, AppForge license gate, offline grace, and read-only mode.');
