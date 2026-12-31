@@ -47,6 +47,7 @@ assert.ok(html.includes('Made in Madagascar') && html.includes('lalainaadclick@g
 assert.ok(html.includes('Essai gratuit de 7 jours') && html.includes('J’ai un code de licence'), 'First launch must require one of the two license choices.');
 assert.ok(script.includes("APPFORGE_API='https://appforge-license-api.lalainaadclick.workers.dev'") && script.includes("APPFORGE_PRODUCT='CAPILLAIRE'"), 'AppForge Worker and product ID must be configured.');
 assert.ok(script.includes("'/v1/trial'") && script.includes("'/v1/activate'") && script.includes("'/v1/status'"), 'Trial, activation, and status routes must be connected.');
+assert.ok(script.includes('if(!data?.ok||!data?.token)'), 'License activation must follow the Worker response contract and not require an undocumented active flag.');
 assert.ok(script.includes('OFFLINE_GRACE_MS=48*60*60*1000'), 'Offline grace must be exactly 48 hours.');
 assert.ok(script.includes('verifyAppforgeProof') && script.includes('crypto.subtle.verify'), 'Signed license proof must be verified locally.');
 assert.ok(script.includes("mode==='readonly'") && script.includes('save(allowRecovery=false)'), 'Expired/offline state must block writes while allowing recovery saves.');
