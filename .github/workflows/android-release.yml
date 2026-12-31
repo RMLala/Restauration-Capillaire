@@ -96,24 +96,24 @@ jobs:
           test -s "$APK"
           "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n1)/aapt" dump badging "$APK" | tee "$RUNNER_TEMP/apk-badging.txt"
           grep -q "sdkVersion:'29'" "$RUNNER_TEMP/apk-badging.txt"
-          grep -q "versionCode='6'" "$RUNNER_TEMP/apk-badging.txt"
-          grep -q "versionName='1.0.6'" "$RUNNER_TEMP/apk-badging.txt"
+          grep -q "versionCode='7'" "$RUNNER_TEMP/apk-badging.txt"
+          grep -q "versionName='1.0.7'" "$RUNNER_TEMP/apk-badging.txt"
           "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n1)/apksigner" verify --verbose --print-certs "$APK"
           mkdir -p release-output
-          cp "$APK" release-output/Restauration-Capillaire-1.0.6-Release-API29.apk
-          cp app/src/main/assets/index.html release-output/Restauration-Capillaire-1.0.6-Standalone.html
+          cp "$APK" release-output/Restauration-Capillaire-1.0.7-Release-API29.apk
+          cp app/src/main/assets/index.html release-output/Restauration-Capillaire-1.0.7-Standalone.html
           test -s gradlew
           test -s gradle/wrapper/gradle-wrapper.jar
           test -s gradle/wrapper/gradle-wrapper.properties
-          find . -type f ! -path './.git/*' ! -path './.gradle/*' ! -path './app/build/*' ! -path './release-output/*' ! -path './.idea/*' ! -name '*.iml' -print | zip -q -@ release-output/Restauration-Capillaire-1.0.6-Android-Source-API29.zip
-          unzip -tq release-output/Restauration-Capillaire-1.0.6-Android-Source-API29.zip
-          unzip -l release-output/Restauration-Capillaire-1.0.6-Android-Source-API29.zip | grep -q 'gradle/wrapper/gradle-wrapper.jar'
+          find . -type f ! -path './.git/*' ! -path './.gradle/*' ! -path './app/build/*' ! -path './release-output/*' ! -path './.idea/*' ! -name '*.iml' -print | zip -q -@ release-output/Restauration-Capillaire-1.0.7-Android-Source-API29.zip
+          unzip -tq release-output/Restauration-Capillaire-1.0.7-Android-Source-API29.zip
+          unzip -l release-output/Restauration-Capillaire-1.0.7-Android-Source-API29.zip | grep -q 'gradle/wrapper/gradle-wrapper.jar'
           sha256sum release-output/*.apk release-output/*.html release-output/*.zip > release-output/SHA256SUMS.txt
 
       - name: Upload signed Release package
         uses: actions/upload-artifact@v4
         with:
-          name: Restauration-Capillaire-Release-API29
+          name: Restauration-Capillaire-1.0.7-Release-API29
           path: release-output/
           retention-days: 7
           if-no-files-found: error

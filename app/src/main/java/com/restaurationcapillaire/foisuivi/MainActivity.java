@@ -15,13 +15,19 @@ import android.webkit.*;
 import android.widget.Toast;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.webkit.WebViewAssetLoader;
 
 public class MainActivity extends Activity {
  private static final int REQ_AUDIO=4101, REQ_FILE=4102, REQ_BACKUP_SAVE=4103;
  private WebView webView; private ValueCallback<Uri[]> fileCallback; private PermissionRequest pending; private byte[] pendingBackupBytes;
- @Override public void onCreate(Bundle b){super.onCreate(b);webView=new WebView(this);setContentView(webView);
+ private WebViewAssetLoader assetLoader;
+ @Override public void onCreate(Bundle b){super.onCreate(b);
+  assetLoader=new WebViewAssetLoader.Builder()
+   .addPathHandler("/assets/",new WebViewAssetLoader.AssetsPathHandler(this))
+   .build();
+  webView=new WebView(this);setContentView(webView);
   WebSettings s=webView.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setDatabaseEnabled(true);
-  s.setAllowFileAccess(true);s.setAllowContentAccess(true);s.setMediaPlaybackRequiresUserGesture(false);
+  s.setAllowFileAccess(false);s.setAllowContentAccess(true);s.setMediaPlaybackRequiresUserGesture(false);
   webView.addJavascriptInterface(new BackupBridge(), "NativeBackup");
   webView.addJavascriptInterface(new AuthBridge(), "NativeAuth");
   webView.setWebChromeClient(new WebChromeClient(){
@@ -37,7 +43,16 @@ public class MainActivity extends Activity {
     try{startActivityForResult(p.createIntent(),REQ_FILE);}catch(Exception e){fileCallback=null;cb.onReceiveValue(null);Toast.makeText(MainActivity.this,"Sélection de fichier indisponible",Toast.LENGTH_SHORT).show();}return true;
    }
   });
-  webView.setWebViewClient(new WebViewClient());webView.loadUrl("file:///android_asset/index.html");
+  webView.setWebViewClient(new WebViewClient(){
+   @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest request){
+    return assetLoader.shouldInterceptRequest(request.getUrl());
+   }
+   @Override public WebResourceResponse shouldInterceptRequest(WebView view,String url){
+    return assetLoader.shouldInterceptRequest(Uri.parse(url));
+   }
+  });
+  // HTTPS local origin enables normal, standards-based fetch() calls to the AppForge Worker.
+  webView.loadUrl("https://appassets.androidplatform.net/assets/index.html");
  }
  private void sendBiometricResult(boolean success){runOnUiThread(()->{if(webView!=null)webView.evaluateJavascript("window.onNativeBiometricResult && window.onNativeBiometricResult("+success+")",null);});}
  private final class AuthBridge {
