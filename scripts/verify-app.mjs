@@ -27,7 +27,9 @@ assert.ok(script.includes('Number(a.imageVersion)||0)<2'), 'Existing installatio
 assert.ok(script.includes('indexedDB.open(DB_NAME,DB_VERSION)'), 'Local IndexedDB persistence must be present.');
 assert.ok(script.includes('createLocalBackup(false)'), 'Automatic local snapshots must be invoked after saving.');
 assert.ok(script.includes('async function backupPayload()'), 'External backup must serialize voice recordings.');
-assert.ok(script.includes('dataURLToBlob(r.blobData)'), 'Backup import must reconstruct audio blobs.');
+assert.ok(script.includes('dataURLToBlob(blobData)'), 'Backup import must reconstruct audio blobs.');
+assert.ok(script.includes('const {blobData,...recording}=r'), 'Imported audio data URLs must be removed after Blob reconstruction.');
+assert.ok(script.includes('[name=imageFile]') && script.includes('name="imageFile" type="file"'), 'Affirmation image upload must have a matching file input.');
 assert.ok(script.includes('navigator.mediaDevices?.getUserMedia'), 'Voice recording capability must be present.');
 assert.ok(script.includes('new MediaRecorder(mediaStream)'), 'Voice recording must use MediaRecorder.');
 assert.ok(script.includes('readAsDataURL(f)'), 'Photo import must read local image files.');
