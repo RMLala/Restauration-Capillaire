@@ -7,6 +7,8 @@
 - [x] Migration des anciennes illustrations génériques.
 - [x] Studio vocal, sélection photo, sauvegarde locale IndexedDB et copies internes présents.
 - [x] Export/import JSON avec reconstruction des blobs audio ; les données base64 temporaires sont retirées après import.
+- [x] Chiffrement externe facultatif AES-GCM, clé dérivée PBKDF2 et phrase secrète non stockée.
+- [x] Navigation mobile à cinq accès principaux avec menu hamburger vers les pages secondaires.
 - [x] Restauration par fusion sans remplacement global de l'état local.
 - [x] Écran obligatoire de licence, essai 168 h, activation par code, vérification Worker et validation locale ECDSA.
 - [x] Tolérance hors ligne 48 h, revalidation au retour en ligne/reprise et mode consultation seule.
