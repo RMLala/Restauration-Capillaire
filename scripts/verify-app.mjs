@@ -4,6 +4,9 @@ import assert from 'node:assert/strict';
 
 const html = fs.readFileSync('app/src/main/assets/index.html', 'utf8');
 const rootHtml = fs.readFileSync('index.html', 'utf8');
+const java = fs.readFileSync('app/src/main/java/com/restaurationcapillaire/foisuivi/MainActivity.java', 'utf8');
+const gradle = fs.readFileSync('app/build.gradle', 'utf8');
+const manifest = fs.readFileSync('app/src/main/AndroidManifest.xml', 'utf8');
 assert.equal(rootHtml, html, 'Standalone HTML and Android WebView asset must be identical.');
 
 const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
@@ -55,4 +58,11 @@ assert.ok(script.includes('cloudSyncEnabled:false'), 'D1 synchronization must be
 assert.ok(script.includes('const localChanged=localHash!==known,remoteChanged=remoteHash!==known') && script.includes('if(keepLocal)'), 'Concurrent local and remote changes must require an explicit choice.');
 assert.ok(html.includes('pièces jointes R2') && html.includes('désactivées par défaut'), 'R2 attachments must remain separately disabled by default.');
 assert.ok(script.includes('OFFLINE_GRACE_MS=48*60*60*1000') && script.includes('refreshLicenseStatus'), 'Offline grace and online/resume revalidation must be present.');
-console.log('PASS: illustrations, local storage, backup merge, AppForge licensing, D1 sync controls, offline grace, and read-only mode.');
+assert.ok(html.includes('id="pinGate"') && html.includes('id="pinNew"') && html.includes('id="pinEntry"'), 'A mandatory local PIN setup/unlock gate must be present.');
+assert.ok(script.includes("PIN_KEY='appforge-local-pin-v1'") && script.includes("name:'PBKDF2'") && script.includes('iterations=120000'), 'PIN must be salted and derived with PBKDF2, not stored in plaintext.');
+assert.ok(script.includes('failedAttempts') && script.includes('lockUntil'), 'PIN retries must be throttled.');
+assert.ok(script.includes('window.NativeAuth.authenticateBiometric') && script.includes('onNativeBiometricResult'), 'Biometric unlock must be wired to the native bridge.');
+assert.ok(java.includes('extends FragmentActivity') && java.includes('new BiometricPrompt') && java.includes('new AuthBridge()'), 'Android native biometric prompt and bridge must be present.');
+assert.ok(gradle.includes('androidx.biometric:biometric:1.1.0') && manifest.includes('android.permission.USE_BIOMETRIC'), 'Android biometric dependency and permission must be present.');
+assert.ok(!html.includes('localStorage'), 'App data and license/PIN records must not use localStorage.');
+console.log('PASS: illustrations, IndexedDB, backups, AppForge V3 licensing, D1 sync, 48h offline, read-only, PIN, and biometrics.');
