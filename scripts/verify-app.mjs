@@ -49,4 +49,10 @@ assert.ok(script.includes('verifyAppforgeProof') && script.includes('crypto.subt
 assert.ok(script.includes("mode==='readonly'") && script.includes('save(allowRecovery=false)'), 'Expired/offline state must block writes while allowing recovery saves.');
 assert.ok(script.includes("await load()"), 'Local app data must load only after license access is resolved.');
 assert.ok(html.includes('readOnlyBanner') && html.includes('licenseGate'), 'License gate and read-only notice must be present.');
-console.log('PASS: illustrations, local storage, audio/photo, backup merge, AppForge license gate, offline grace, and read-only mode.');
+assert.ok(script.includes('cloudDataSnapshot') && script.includes("'/v1/cloud/snapshot?resource=default'"), 'D1 snapshot synchronization must use the Worker route.');
+assert.ok(script.includes('expectedRevision') && script.includes('cloudFingerprint'), 'D1 synchronization must use revision and fingerprint tracking.');
+assert.ok(script.includes('cloudSyncEnabled:false'), 'D1 synchronization must be opt-in by default.');
+assert.ok(script.includes('if(localChanged&&remoteChanged)') || script.includes('localChanged&&remoteChanged'), 'Concurrent local and remote changes must be detected.');
+assert.ok(html.includes('pièces jointes R2') && html.includes('désactivées par défaut'), 'R2 attachments must remain separately disabled by default.');
+assert.ok(script.includes('OFFLINE_GRACE_MS=48*60*60*1000') && script.includes('refreshLicenseStatus'), 'Offline grace and online/resume revalidation must be present.');
+console.log('PASS: illustrations, local storage, backup merge, AppForge licensing, D1 sync controls, offline grace, and read-only mode.');
