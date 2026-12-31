@@ -70,6 +70,9 @@ assert.ok(script.includes("PIN_KEY='appforge-local-pin-v1'") && script.includes(
 assert.ok(script.includes('failedAttempts') && script.includes('lockUntil'), 'PIN retries must be throttled.');
 assert.ok(script.includes('window.NativeAuth.authenticateBiometric') && script.includes('onNativeBiometricResult'), 'Biometric unlock must be wired to the native bridge.');
 assert.ok(java.includes('extends Activity') && java.includes('android.hardware.biometrics.BiometricPrompt') && java.includes('new AuthBridge()') && java.includes('FingerprintManager'), 'Native Android biometric prompt and bridge must be present.');
+assert.ok(java.includes('WebViewAssetLoader') && java.includes('https://appassets.androidplatform.net/assets/index.html') && java.includes('assetLoader.shouldInterceptRequest'), 'Android WebView must serve packaged assets from a secure HTTPS origin for Worker fetch requests.');
+assert.ok(java.includes('setAllowFileAccess(false)'), 'Unrestricted file URL access must remain disabled.');
+assert.ok(gradle.includes('androidx.webkit:webkit:1.12.1'), 'WebViewAssetLoader dependency must be present.');
 assert.ok(!gradle.includes('androidx.biometric:biometric') && manifest.includes('android.permission.USE_BIOMETRIC'), 'Native biometric integration must not add conflicting Kotlin dependencies.');
 assert.ok(!html.includes('localStorage'), 'App data and license/PIN records must not use localStorage.');
 assert.ok(html.includes('backupEncryptionEnabled'), 'Optional external backup encryption control must be present.');
