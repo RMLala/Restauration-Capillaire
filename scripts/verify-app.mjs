@@ -6,20 +6,20 @@ const html = fs.readFileSync('app/src/main/assets/index.html', 'utf8');
 const rootHtml = fs.readFileSync('index.html', 'utf8');
 assert.equal(rootHtml, html, 'Standalone HTML and Android WebView asset must be identical.');
 
-const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
+const scriptMatch = html.match(/<script>([\\s\\S]*?)<\\/script>/);
 assert.ok(scriptMatch, 'One inline application script must exist.');
 const script = scriptMatch[1];
 const start = script.indexOf('const seed=[');
 const end = script.indexOf('const seedResources=[', start);
 assert.ok(start >= 0 && end > start, 'Preloaded affirmation dataset must be present.');
 const seedCode = script.slice(start, end);
-const data = vm.runInNewContext(seedCode + '\n({seed, makeTeachingImage, TEACHING_DIAGRAMS})', { Date, Math });
+const data = vm.runInNewContext(seedCode + '\\n({seed, makeTeachingImage, TEACHING_DIAGRAMS})', { Date, Math });
 assert.equal(data.seed.length, 15, 'Exactly 15 initial affirmations are expected.');
 assert.equal(new Set(data.seed.map(x => x.id)).size, 15, 'Affirmation IDs must be unique.');
 for (const item of data.seed) {
-  assert.ok(item.image && item.image.startsWith('data:image/'), \`Missing local illustration for \${item.id}\`);
-  assert.equal(item.imageVersion, 2, \`Illustration version missing for \${item.id}\`);
-  assert.ok(item.imageCaption && item.imageCaption.length > 15, \`Missing image explanation for \${item.id}\`);
+  assert.ok(item.image && item.image.startsWith('data:image/'), 'Missing local illustration for ' + item.id);
+  assert.equal(item.imageVersion, 2, 'Illustration version missing for ' + item.id);
+  assert.ok(item.imageCaption && item.imageCaption.length > 15, 'Missing image explanation for ' + item.id);
 }
 assert.equal(Object.keys(data.TEACHING_DIAGRAMS).length, 15, 'Each initial affirmation needs its own teaching diagram definition.');
 assert.equal(new Set(data.seed.map(x => x.image)).size, 15, 'Each initial affirmation must have a distinct illustration.');
