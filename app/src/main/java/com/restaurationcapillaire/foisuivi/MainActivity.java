@@ -1,24 +1,28 @@
 package com.restaurationcapillaire.foisuivi;
 import android.Manifest;
-import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.util.Base64;
 import java.io.OutputStream;
+import java.util.concurrent.Executor;
 import android.os.Bundle;
 import android.webkit.*;
 import android.widget.Toast;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.fragment.app.FragmentActivity;
+import androidx.biometric.BiometricManager;
+import androidx.biometric.BiometricPrompt;
 
-public class MainActivity extends Activity {
+public class MainActivity extends FragmentActivity {
  private static final int REQ_AUDIO=4101, REQ_FILE=4102, REQ_BACKUP_SAVE=4103;
  private WebView webView; private ValueCallback<Uri[]> fileCallback; private PermissionRequest pending; private byte[] pendingBackupBytes;
  @Override public void onCreate(Bundle b){super.onCreate(b);webView=new WebView(this);setContentView(webView);
   WebSettings s=webView.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setDatabaseEnabled(true);
   s.setAllowFileAccess(true);s.setAllowContentAccess(true);s.setMediaPlaybackRequiresUserGesture(false);
   webView.addJavascriptInterface(new BackupBridge(), "NativeBackup");
+  webView.addJavascriptInterface(new AuthBridge(), "NativeAuth");
   webView.setWebChromeClient(new WebChromeClient(){
    @Override public void onPermissionRequest(PermissionRequest r){runOnUiThread(()->{
     boolean audio=false;for(String x:r.getResources())if(PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(x))audio=true;
@@ -33,6 +37,21 @@ public class MainActivity extends Activity {
    }
   });
   webView.setWebViewClient(new WebViewClient());webView.loadUrl("file:///android_asset/index.html");
+ }
+ private void sendBiometricResult(boolean success){runOnUiThread(()->{if(webView!=null)webView.evaluateJavascript("window.onNativeBiometricResult && window.onNativeBiometricResult("+success+")",null);});}
+ private final class AuthBridge {
+  @JavascriptInterface public boolean isAvailable(){return BiometricManager.from(MainActivity.this).canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG)==BiometricManager.BIOMETRIC_SUCCESS;}
+  @JavascriptInterface public void authenticateBiometric(){runOnUiThread(()->{
+   if(!isAvailable()){sendBiometricResult(false);return;}
+   Executor executor=ContextCompat.getMainExecutor(MainActivity.this);
+   BiometricPrompt prompt=new BiometricPrompt(MainActivity.this,executor,new BiometricPrompt.AuthenticationCallback(){
+    @Override public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result){sendBiometricResult(true);}
+    @Override public void onAuthenticationError(int errorCode,CharSequence errString){sendBiometricResult(false);}
+    @Override public void onAuthenticationFailed(){sendBiometricResult(false);}
+   });
+   BiometricPrompt.PromptInfo info=new BiometricPrompt.PromptInfo.Builder().setTitle("Déverrouiller Restauration Capillaire").setSubtitle("Confirme ton identité").setNegativeButtonText("Utiliser le code PIN").build();
+   prompt.authenticate(info);
+  });}
  }
  @Override public void onRequestPermissionsResult(int c,String[] p,int[] r){super.onRequestPermissionsResult(c,p,r);
   if(c==REQ_AUDIO&&pending!=null){if(r.length>0&&r[0]==PackageManager.PERMISSION_GRANTED)pending.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});else pending.deny();pending=null;}}
