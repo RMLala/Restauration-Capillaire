@@ -53,6 +53,7 @@ assert.ok(script.includes("mode==='readonly'") && script.includes('save(allowRec
 assert.ok(script.includes("await load()"), 'Local app data must load only after license access is resolved.');
 assert.ok(html.includes('readOnlyBanner') && html.includes('licenseGate'), 'License gate and read-only notice must be present.');
 assert.ok(script.includes('cloudDataSnapshot') && script.includes("'/v1/cloud/snapshot?resource=default'"), 'D1 snapshot synchronization must use the Worker route.');
+assert.ok(script.includes('const {image,...item}=a'), 'D1 snapshots must exclude local image attachments.');
 assert.ok(script.includes('expectedRevision') && script.includes('cloudFingerprint'), 'D1 synchronization must use revision and fingerprint tracking.');
 assert.ok(script.includes('cloudSyncEnabled:false'), 'D1 synchronization must be opt-in by default.');
 assert.ok(script.includes('const localChanged=localHash!==known,remoteChanged=remoteHash!==known') && script.includes('if(keepLocal)'), 'Concurrent local and remote changes must require an explicit choice.');
