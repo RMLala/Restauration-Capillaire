@@ -38,7 +38,7 @@ AppForge Studio · Made in Madagascar · lalainaadclick@gmail.com
 - Sources Android API 29 incluses dans l'archive de livraison.
 
 ## Compilation
-Prérequis : JDK 17, Android SDK API 35 et Gradle 8.9. Les quatre secrets GitHub Actions existants doivent rester inchangés : KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD. Le workflow vérifie la synchronisation HTML, la syntaxe JavaScript, les tests de non-régression, la compilation, le package, le minSdk, la version et la signature Release.
+Prérequis : JDK 17 et Android SDK API 35. L’archive source de livraison inclut le Gradle Wrapper 8.9 ; lancer ./gradlew assembleDebug ou ./gradlew assembleRelease. Les quatre secrets GitHub Actions existants doivent rester inchangés : KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD. Le workflow vérifie la synchronisation HTML, la syntaxe JavaScript, les tests de non-régression, la compilation, le package, le minSdk, la version, la signature Release et l’intégrité de l’archive source.
 
 ## Points non certifiés
 L'activation réelle de CAPILLAIRE, la synchronisation D1 sur un compte actif, la synchronisation R2 des pièces jointes, le verrouillage PIN/biométrique et les essais sur téléphone physique restent à valider. Ne pas considérer la version finale tant que ces points ne sont pas contrôlés.
