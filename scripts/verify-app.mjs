@@ -52,7 +52,7 @@ assert.ok(html.includes('readOnlyBanner') && html.includes('licenseGate'), 'Lice
 assert.ok(script.includes('cloudDataSnapshot') && script.includes("'/v1/cloud/snapshot?resource=default'"), 'D1 snapshot synchronization must use the Worker route.');
 assert.ok(script.includes('expectedRevision') && script.includes('cloudFingerprint'), 'D1 synchronization must use revision and fingerprint tracking.');
 assert.ok(script.includes('cloudSyncEnabled:false'), 'D1 synchronization must be opt-in by default.');
-assert.ok(script.includes('if(localChanged&&remoteChanged)') || script.includes('localChanged&&remoteChanged'), 'Concurrent local and remote changes must be detected.');
+assert.ok(script.includes('const localChanged=localHash!==known,remoteChanged=remoteHash!==known') && script.includes('if(keepLocal)'), 'Concurrent local and remote changes must require an explicit choice.');
 assert.ok(html.includes('pièces jointes R2') && html.includes('désactivées par défaut'), 'R2 attachments must remain separately disabled by default.');
 assert.ok(script.includes('OFFLINE_GRACE_MS=48*60*60*1000') && script.includes('refreshLicenseStatus'), 'Offline grace and online/resume revalidation must be present.');
 console.log('PASS: illustrations, local storage, backup merge, AppForge licensing, D1 sync controls, offline grace, and read-only mode.');
