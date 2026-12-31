@@ -25,9 +25,7 @@
 - [x] Archive source contient gradlew, gradle-wrapper.jar et gradle-wrapper.properties (Gradle 8.9) ; intégrité ZIP vérifiée.
 - [x] Tests dynamiques locaux : chiffrement/déchiffrement AES-GCM, rejet d’une phrase secrète erronée, validation ECDSA, rejet d’une signature altérée et d’un autre identifiant d’installation.
 - [x] Scripts de non-régression exécutés depuis l’archive source extraite : PASS.
-- [x] SHA-256 APK : c41fced14921a99cc7caa9fe59c0fc6759722c6ae7e279453363897627edf1a5.
-- [x] SHA-256 HTML : 5124ccee2126d5ba3ea1daf2c3b497004041150242e75b0595db1816de74dbe0.
-- [x] SHA-256 sources : c812d91f7797ed8b2eff886e7e0036e9ae079aa0bb7a9e4ef755eb774834cc48.
+- [x] Fichier SHA256SUMS.txt généré et comparé aux trois livrables de cette exécution.
 
 ## Contrôles réels encore requis
 - [ ] Enregistrer et activer CAPILLAIRE dans le Worker ; le produit n'est pas encore déclaré dans le Worker.
