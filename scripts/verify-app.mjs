@@ -44,7 +44,7 @@ assert.ok(html.includes('Cloud AppForge V3'), 'AppForge cloud status must be vis
 assert.ok(html.includes('licenseStatus') && html.includes('CAPILLAIRE'), 'Pending product registration must be disclosed.');
 assert.ok(!html.includes('cloudEndpoint') && !html.includes('cloudSecret'), 'The app must not request manual cloud credentials.');
 assert.ok(html.includes('Made in Madagascar') && html.includes('lalainaadclick@gmail.com'), 'About and support information must be present.');
-const mobileNav = html.match(/<nav class="mobile-nav"[\\s\\S]*?<\\/nav>/);
+const mobileNav = html.match(/<nav class="mobile-nav"[\s\S]*?<\/nav>/);
 assert.ok(mobileNav, 'Mobile navigation must exist.');
 assert.equal((mobileNav[0].match(/<button/g) || []).length, 5, 'Mobile navigation must contain exactly five primary items.');
 assert.ok(html.includes('id="menuToggle"') && html.includes('id="menuBackdrop"'), 'Hamburger menu must expose secondary pages on mobile.');
