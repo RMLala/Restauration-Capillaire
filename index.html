@@ -308,7 +308,7 @@ $('searchAffirmations').oninput=renderAffirmations;$('filterCategory').onchange=
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save().catch(()=>{})});
 window.addEventListener('online',()=>{$('networkState').innerHTML='<i></i> En ligne'});window.addEventListener('offline',()=>{$('networkState').innerHTML='<i style="background:#d39b55"></i> Hors ligne'});
 
-initLicense().then(mode=>{if(mode!=='locked'&&mode!=='full'&&mode!=='readonly')return; if(mode==='full'||mode==='readonly'){if(!dbGet('state')){} if(!document.querySelector('#page-dashboard').classList.contains('active'))showPage('dashboard');} }).catch(e=>{console.error(e);showLicenseGate('Initialisation impossible : '+e.message)});
+initLicense().then(async mode=>{if(mode==='full'||mode==='readonly')await load()}).catch(e=>{console.error(e);showLicenseGate('Initialisation impossible : '+e.message)});
 
 </script>
 </body>
