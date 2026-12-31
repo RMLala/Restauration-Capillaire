@@ -1,34 +1,43 @@
 # Restauration Capillaire – Foi & Suivi
 
-Application Android (WebView) et HTML autonome pour organiser un programme personnel de foi, d'observation et de suivi capillaire.
+Application Android WebView (API 29+) et HTML autonome.
 
-## Fonctionnalités intégrées
-- 15 affirmations préchargées, chacune avec une illustration pédagogique individualisée et une explication de ses limites.
-- Références bibliques et ressources médicales.
-- Studio vocal : enregistrement, écoute, vitesse, volume et playlists.
+## Fonctionnalités
+- 15 affirmations préchargées avec 15 illustrations pédagogiques distinctes, une légende et une explication des limites scientifiques.
+- Références bibliques, ressources et contenus d'accompagnement.
+- Studio vocal : enregistrement, lecture, playlists et réglages audio.
 - Journal photographique local.
-- Approches complémentaires distinctes : diagnostic dermatologique, nutrition, soins du cuir chevelu, minoxidil topique et finastéride à discuter avec un professionnel.
-- Stockage local IndexedDB, copies de sauvegarde internes, export/import JSON avec enregistrements audio et restauration par fusion.
-- Interface responsive avec navigation latérale et navigation mobile.
+- Stockage local IndexedDB, copies automatiques locales, export/import JSON avec audio et restauration par fusion.
+- Navigation responsive et interface AppForge Studio.
 
-## Précautions médicales
+## Licence AppForge V3
+- Écran obligatoire au premier lancement : « Essai gratuit de 7 jours » ou « J’ai un code de licence ».
+- Appels Worker : GET /v1/config, POST /v1/trial, POST /v1/activate, POST /v1/status et POST /v1/cloud/token.
+- Vérification locale de la signature ECDSA de la preuve de licence.
+- Tolérance hors ligne de 48 heures depuis la dernière vérification valide.
+- Après expiration ou au-delà de la tolérance hors ligne : consultation seule ; consultation, export et restauration locale restent disponibles.
+- Identifiant produit prévu : CAPILLAIRE. Il doit être enregistré et activé dans le Worker avant de pouvoir démarrer un essai ou activer une licence.
+
+## AppForge Cloud
+- Synchronisation D1 activable explicitement par l'utilisateur ; désactivée par défaut.
+- Révision et empreinte de snapshot, fusion des données et détection des conflits ; aucun écrasement silencieux.
+- Photos et enregistrements audio restent locaux dans cette version. La synchronisation des pièces jointes R2 est séparée et reste désactivée/non intégrée.
+- Aucun compte Cloud, e-mail, mot de passe ou jeton manuel n'est demandé.
+
+## Contenu médical
 Les affirmations, la prière et les illustrations ne constituent pas un traitement démontré de l'alopécie et ne garantissent aucune repousse. Les schémas expliquent des mécanismes ou des démarches de suivi ; ils ne prouvent pas qu'une affirmation les modifie. Le diagnostic et les traitements doivent être discutés avec un professionnel de santé. Ne pas modifier un traitement prescrit sans avis médical.
+
+## Identité et assistance
+AppForge Studio · Made in Madagascar · lalainaadclick@gmail.com
 
 ## Livrables et compatibilité
 - HTML autonome : index.html.
-- Projet Android WebView : minSdk 29 (Android 10+).
+- Projet Android WebView : minSdk 29 (Android 10+), targetSdk 35.
 - APK Android Release signé : version 1.0.5 / versionCode 5.
-- Sources Android complètes dans l'archive de livraison.
+- Sources Android API 29 incluses dans l'archive de livraison.
 
-## Compilation reproductible
-Prérequis : JDK 17, Android SDK (API 35 et Build Tools), Gradle 8.9.
-1. Configurer les quatre secrets GitHub Actions existants : KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD.
-2. Ne pas renommer ni remplacer les secrets de signature de l'organisation.
-3. Exécuter le workflow .github/workflows/android-release.yml.
-4. Le workflow vérifie l'identité du HTML standalone et de l'asset WebView, la syntaxe JavaScript, les 15 illustrations et fonctionnalités sources, la compilation, le minSdk 29 et la signature.
+## Compilation
+Prérequis : JDK 17, Android SDK API 35 et Gradle 8.9. Les quatre secrets GitHub Actions existants doivent rester inchangés : KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD. Le workflow vérifie la synchronisation HTML, la syntaxe JavaScript, les tests de non-régression, la compilation, le package, le minSdk, la version et la signature Release.
 
-## État AppForge V3
-Le code de cette branche doit encore être relié au Worker AppForge V3 pour l'écran d'activation, l'essai de 7 jours, la tolérance hors ligne de 48 heures et le mode consultation seule après expiration. Le productId prévu est CAPILLAIRE, mais son enregistrement côté Worker reste une étape préalable. Aucun essai ni état de licence n'est simulé dans cette version tant que le Worker ne confirme pas la configuration.
-
-## Confidentialité
-Les photos, enregistrements et données de suivi sont conservés localement par défaut. Les sauvegardes externes sont déclenchées par l'utilisateur. Ne jamais publier de keystore, mot de passe, jeton ou secret dans le dépôt.
+## Points non certifiés
+L'activation réelle de CAPILLAIRE, la synchronisation D1 sur un compte actif, la synchronisation R2 des pièces jointes, le verrouillage PIN/biométrique et les essais sur téléphone physique restent à valider. Ne pas considérer la version finale tant que ces points ne sont pas contrôlés.
