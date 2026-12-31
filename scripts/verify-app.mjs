@@ -52,7 +52,7 @@ assert.ok(script.includes('OFFLINE_GRACE_MS=48*60*60*1000'), 'Offline grace must
 assert.ok(script.includes('verifyAppforgeProof') && script.includes('crypto.subtle.verify'), 'Signed license proof must be verified locally.');
 assert.ok(script.includes("mode==='readonly'") && script.includes('save(allowRecovery=false)'), 'Expired/offline state must block writes while allowing recovery saves.');
 assert.ok(script.includes("await load()"), 'Local app data must load only after license access is resolved.');
-assert.ok(html.includes('readOnlyBanner') && html.includes('licenseGate'), 'License gate and read-only notice must be present.');
+assert.ok(html.includes('readOnlyBanner') && html.includes('licenseGate') && html.includes('license-locked .topbar'), 'License gate must block access until activation.');
 assert.ok(script.includes('cloudDataSnapshot') && script.includes("'/v1/cloud/snapshot?resource=default'"), 'D1 snapshot synchronization must use the Worker route.');
 assert.ok(script.includes('const {image,...item}=a'), 'D1 snapshots must exclude local image attachments.');
 assert.ok(script.includes('expectedRevision') && script.includes('cloudFingerprint'), 'D1 synchronization must use revision and fingerprint tracking.');
@@ -60,7 +60,8 @@ assert.ok(script.includes('cloudSyncEnabled:false'), 'D1 synchronization must be
 assert.ok(script.includes('const localChanged=localHash!==known,remoteChanged=remoteHash!==known') && script.includes('if(keepLocal)'), 'Concurrent local and remote changes must require an explicit choice.');
 assert.ok(html.includes('pièces jointes R2') && html.includes('désactivées par défaut'), 'R2 attachments must remain separately disabled by default.');
 assert.ok(script.includes('OFFLINE_GRACE_MS=48*60*60*1000') && script.includes('refreshLicenseStatus'), 'Offline grace and online/resume revalidation must be present.');
-assert.ok(html.includes('id="pinGate"') && html.includes('id="pinNew"') && html.includes('id="pinEntry"'), 'A mandatory local PIN setup/unlock gate must be present.');
+assert.ok(html.includes('id="pinGate"') && html.includes('id="pinNew"') && html.includes('id="pinEntry"') && html.includes('pin-locked .topbar'), 'A mandatory local PIN setup/unlock gate must be present.');
+assert.ok(script.includes("initLicense().then(async mode=>{if(mode==='full'||mode==='readonly')await initPinGate(mode)})") && script.includes('async function unlockApp(){document.body.classList.remove(\'pin-locked\');'), 'Local app data must remain inaccessible until PIN or biometric unlock.');
 assert.ok(script.includes("PIN_KEY='appforge-local-pin-v1'") && script.includes("name:'PBKDF2'") && script.includes('iterations=120000'), 'PIN must be salted and derived with PBKDF2, not stored in plaintext.');
 assert.ok(script.includes('failedAttempts') && script.includes('lockUntil'), 'PIN retries must be throttled.');
 assert.ok(script.includes('window.NativeAuth.authenticateBiometric') && script.includes('onNativeBiometricResult'), 'Biometric unlock must be wired to the native bridge.');
