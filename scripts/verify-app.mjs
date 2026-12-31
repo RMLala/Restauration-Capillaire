@@ -6,14 +6,14 @@ const html = fs.readFileSync('app/src/main/assets/index.html', 'utf8');
 const rootHtml = fs.readFileSync('index.html', 'utf8');
 assert.equal(rootHtml, html, 'Standalone HTML and Android WebView asset must be identical.');
 
-const scriptMatch = html.match(/<script>([\\s\\S]*?)<\\/script>/);
+const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
 assert.ok(scriptMatch, 'One inline application script must exist.');
 const script = scriptMatch[1];
 const start = script.indexOf('const seed=[');
 const end = script.indexOf('const seedResources=[', start);
 assert.ok(start >= 0 && end > start, 'Preloaded affirmation dataset must be present.');
 const seedCode = script.slice(start, end);
-const data = vm.runInNewContext(seedCode + '\\n({seed, makeTeachingImage, TEACHING_DIAGRAMS})', { Date, Math });
+const data = vm.runInNewContext(seedCode + '\n({seed, makeTeachingImage, TEACHING_DIAGRAMS})', { Date, Math });
 assert.equal(data.seed.length, 15, 'Exactly 15 initial affirmations are expected.');
 assert.equal(new Set(data.seed.map(x => x.id)).size, 15, 'Affirmation IDs must be unique.');
 for (const item of data.seed) {
