@@ -7,7 +7,8 @@ Application Android WebView (API 29+) et HTML autonome.
 - Références bibliques, ressources et contenus d'accompagnement.
 - Studio vocal : enregistrement, lecture, playlists et réglages audio.
 - Journal photographique local.
-- Stockage local IndexedDB, copies automatiques locales, export/import JSON avec audio et restauration par fusion.
+- Stockage local IndexedDB, copies automatiques locales, export/import JSON avec audio, restauration par fusion et chiffrement externe facultatif AES-GCM avec phrase secrète non conservée.
+- Navigation hybride : menu latéral via hamburger et cinq accès mobiles principaux.
 - Navigation responsive et interface AppForge Studio.
 
 ## Licence AppForge V3
