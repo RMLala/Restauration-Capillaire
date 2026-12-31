@@ -3,9 +3,13 @@ import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.fingerprint.FingerprintManager;
 import android.net.Uri;
+import android.os.CancellationSignal;
 import android.util.Base64;
 import java.io.OutputStream;
+import java.util.concurrent.Executor;
 import android.os.Bundle;
 import android.webkit.*;
 import android.widget.Toast;
@@ -19,6 +23,7 @@ public class MainActivity extends Activity {
   WebSettings s=webView.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setDatabaseEnabled(true);
   s.setAllowFileAccess(true);s.setAllowContentAccess(true);s.setMediaPlaybackRequiresUserGesture(false);
   webView.addJavascriptInterface(new BackupBridge(), "NativeBackup");
+  webView.addJavascriptInterface(new AuthBridge(), "NativeAuth");
   webView.setWebChromeClient(new WebChromeClient(){
    @Override public void onPermissionRequest(PermissionRequest r){runOnUiThread(()->{
     boolean audio=false;for(String x:r.getResources())if(PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(x))audio=true;
@@ -33,6 +38,24 @@ public class MainActivity extends Activity {
    }
   });
   webView.setWebViewClient(new WebViewClient());webView.loadUrl("file:///android_asset/index.html");
+ }
+ private void sendBiometricResult(boolean success){runOnUiThread(()->{if(webView!=null)webView.evaluateJavascript("window.onNativeBiometricResult && window.onNativeBiometricResult("+success+")",null);});}
+ private final class AuthBridge {
+  @JavascriptInterface public boolean isAvailable(){try{FingerprintManager fm=(FingerprintManager)getSystemService(FINGERPRINT_SERVICE);return fm!=null&&fm.isHardwareDetected()&&fm.hasEnrolledFingerprints();}catch(Exception e){return false;}}
+  @JavascriptInterface public void authenticateBiometric(){runOnUiThread(()->{
+   if(!isAvailable()){sendBiometricResult(false);return;}
+   Executor executor=getMainExecutor();
+   BiometricPrompt prompt=new BiometricPrompt.Builder(MainActivity.this)
+    .setTitle("Déverrouiller Restauration Capillaire")
+    .setSubtitle("Confirme ton identité")
+    .setNegativeButton("Utiliser le code PIN",executor,(dialog,which)->sendBiometricResult(false))
+    .build();
+   prompt.authenticate(new CancellationSignal(),executor,new BiometricPrompt.AuthenticationCallback(){
+    @Override public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result){sendBiometricResult(true);}
+    @Override public void onAuthenticationError(int errorCode,CharSequence errString){sendBiometricResult(false);}
+    @Override public void onAuthenticationFailed(){sendBiometricResult(false);}
+   });
+  });}
  }
  @Override public void onRequestPermissionsResult(int c,String[] p,int[] r){super.onRequestPermissionsResult(c,p,r);
   if(c==REQ_AUDIO&&pending!=null){if(r.length>0&&r[0]==PackageManager.PERMISSION_GRANTED)pending.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});else pending.deny();pending=null;}}
