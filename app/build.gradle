@@ -24,3 +24,5 @@ android {
         }
     }
 }
+
+// Release workflow trigger: API 29 signed build.
