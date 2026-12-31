@@ -46,6 +46,10 @@ body.read-only [data-edit],body.read-only [data-done-for],body.read-only #addAff
 .pin-card h1{font:600 26px 'Playfair Display',serif;color:var(--green);margin:0 0 12px}
 .pin-card input{width:100%;font-size:22px;letter-spacing:.45em;text-align:center;padding:13px;margin:6px 0 14px;border:1px solid var(--line);border-radius:10px}
 .pin-card .btn{width:100%;margin:8px 0;min-height:46px}
+
+.menu-toggle{display:none;border:0;background:transparent;color:#fff;font-size:22px;padding:7px;cursor:pointer}
+.menu-backdrop{display:none}
+@media(max-width:650px){.menu-toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 36px}.brand{flex:1;min-width:0}.brand b{white-space:nowrap}.sidebar{display:flex;position:fixed;top:60px;bottom:70px;left:0;width:min(270px,82vw);z-index:31;transform:translateX(-110%);transition:transform .2s ease;box-shadow:8px 0 24px #0002;overflow:auto}.menu-open .sidebar{transform:translateX(0)}.menu-open .menu-backdrop{display:block;position:fixed;inset:60px 0 70px;background:#0005;z-index:30}}
 </style>
 <title>Restauration Capillaire – Foi & Suivi</title>
 </head>
@@ -87,9 +91,11 @@ body.read-only [data-edit],body.read-only [data-done-for],body.read-only #addAff
   </div>
 </div>
 <header class="topbar">
+  <button id="menuToggle" class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
   <button class="brand" data-page="dashboard" aria-label="Accueil"><span class="brand-mark">✦</span><span><b>Restauration Capillaire</b><small>Foi & Suivi</small></span></button>
   <div class="top-actions"><span id="networkState" class="network"><i></i> Local prêt</span></div>
 </header>
+<div id="menuBackdrop" class="menu-backdrop"></div>
 <div class="layout">
 <aside class="sidebar">
   <div class="profile"><div class="avatar">RC</div><div><b>Mon programme</b><small>Profil personnel</small></div></div>
@@ -182,8 +188,6 @@ body.read-only [data-edit],body.read-only [data-done-for],body.read-only #addAff
 <button class="" data-page="program" aria-label="Affirmations & programme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 14 9l6 3-6 2-2 7-2-7-6-2 6-3z"/></svg><small>Programme</small></button>
 <button class="" data-page="audio" aria-label="Playlists vocales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><small>Studio vocal</small></button>
 <button class="" data-page="photos" aria-label="Journal photographique"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg><small>Photos</small></button>
-<button class="" data-page="library" aria-label="Bibliothèque"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5l2 2h9a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><path d="M8 11h8M8 15h6"/></svg><small>Ressources</small></button>
-<button class="" data-page="approaches" aria-label="Approches complémentaires"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><small>Approches</small></button>
 <button class="" data-page="settings" aria-label="Sauvegarde & Cloud"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8.1l-.2.1h-3.4l-.1-.2a1.7 1.7 0 0 0-1.6-1l-.2.1-2.9-1.7.1-.2a1.7 1.7 0 0 0-.1-1.8l-.1-.2v-3.4l.2-.1a1.7 1.7 0 0 0 1-1.6l-.1-.2 1.7-2.9.2.1a1.7 1.7 0 0 0 1.8-.1l.2-.1h3.4l.1.2a1.7 1.7 0 0 0 1.6 1l.2-.1 2.9 1.7-.1.2a1.7 1.7 0 0 0 .1 1.8l.1.2z"/></svg><small>Réglages</small></button>
 </nav>
 </div>
@@ -363,6 +367,9 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 window.addEventListener('online',()=>{$('networkState').innerHTML='<i></i> En ligne'});window.addEventListener('offline',()=>{$('networkState').innerHTML='<i style="background:#d39b55"></i> Hors ligne'});
 
 initLicense().then(async mode=>{if(mode==='full'||mode==='readonly')await initPinGate(mode)}).catch(e=>{console.error(e);showLicenseGate('Initialisation impossible : '+e.message)});
+$('menuToggle').onclick=()=>{const open=document.body.classList.toggle('menu-open');$('menuToggle').setAttribute('aria-expanded',String(open))};
+$('menuBackdrop').onclick=()=>{document.body.classList.remove('menu-open');$('menuToggle').setAttribute('aria-expanded','false')};
+document.querySelectorAll('.sidebar .nav').forEach(b=>b.addEventListener('click',()=>{document.body.classList.remove('menu-open');$('menuToggle').setAttribute('aria-expanded','false')}));
 window.addEventListener('online',()=>refreshLicenseStatus());
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshLicenseStatus()});
 
