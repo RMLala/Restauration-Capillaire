@@ -5,6 +5,7 @@ on:
     branches: [main, 'fix/**']
     paths:
       - 'app/**'
+      - 'scripts/**'
       - '*.gradle'
       - 'index.html'
       - 'gradle.properties'
