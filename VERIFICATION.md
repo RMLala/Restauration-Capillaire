@@ -10,6 +10,8 @@
 - [x] Restauration par fusion sans remplacement global de l'état local.
 - [x] Écran obligatoire de licence, essai 168 h, activation par code, vérification Worker et validation locale ECDSA.
 - [x] Tolérance hors ligne 48 h, revalidation au retour en ligne/reprise et mode consultation seule.
+- [x] PIN local 4 chiffres, dérivation PBKDF2 salée, limitation après 5 erreurs.
+- [x] Pont biométrique Android natif via BiometricPrompt ; le PIN reste disponible en secours.
 - [x] Synchronisation D1 opt-in, révisions, empreintes et traitement explicite des conflits.
 - [x] R2 pièces jointes séparées et désactivées par défaut ; aucune pièce jointe n'est envoyée dans le snapshot D1.
 - [x] Build Release réussi via GitHub Actions.
@@ -25,7 +27,7 @@
 - [ ] Tester le renouvellement du jeton Cloud et la synchronisation D1 sur une licence active.
 - [ ] Tester conflit de révision et fusion sur deux installations réelles.
 - [ ] Synchronisation des pièces jointes R2 : non intégrée dans cette version.
-- [ ] PIN 4 chiffres et biométrie : non intégrés dans cette version.
+- [ ] Vérifier sur téléphone physique la disponibilité et le déverrouillage biométrique, ainsi que le parcours PIN de secours.
 - [ ] Installer l'APK sur téléphone Android 10+ et tester le lancement, la navigation et la conservation des données.
 - [ ] Tester permission microphone, enregistrement, lecture et arrêt.
 - [ ] Tester import photo, export/import JSON, restauration après fermeture forcée et redémarrage.
