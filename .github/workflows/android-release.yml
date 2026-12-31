@@ -94,12 +94,14 @@ jobs:
           test -s "$APK"
           "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n1)/aapt" dump badging "$APK" | tee "$RUNNER_TEMP/apk-badging.txt"
           grep -q "sdkVersion:'29'" "$RUNNER_TEMP/apk-badging.txt"
+          grep -q "versionCode='5'" "$RUNNER_TEMP/apk-badging.txt"
+          grep -q "versionName='1.0.5'" "$RUNNER_TEMP/apk-badging.txt"
           "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n1)/apksigner" verify --verbose --print-certs "$APK"
           mkdir -p release-output
           cp "$APK" release-output/Restauration-Capillaire-1.0.5-Release-API29.apk
-          sha256sum release-output/Restauration-Capillaire-1.0.5-Release-API29.apk > release-output/SHA256SUMS.txt
           cp app/src/main/assets/index.html release-output/Restauration-Capillaire-1.0.5-Standalone.html
           git archive --format=zip --output=release-output/Restauration-Capillaire-1.0.5-Android-Source-API29.zip HEAD
+          sha256sum release-output/*.apk release-output/*.html release-output/*.zip > release-output/SHA256SUMS.txt
 
       - name: Upload signed Release package
         uses: actions/upload-artifact@v4
