@@ -21,7 +21,7 @@ Le minoxidil, le finastéride et les autres traitements doivent être évalués 
 - Sources complètes et instructions de build.
 
 ## État de livraison
-Le dépôt GitHub est initialisé avec cette documentation. Les sources exécutables et l'APK ne sont pas encore publiés dans ce dépôt. La compilation Release signée n'est pas validée.
+Le dépôt GitHub contient actuellement cette documentation. Le HTML autonome et le ZIP du projet Android source API 29 ont été déposés dans Dropbox : `/APPFORGE STUDIO/Restauration Capillaire/`. Les sources complètes ne sont pas encore commitées dans GitHub. La compilation Gradle, l'APK Release signé et les tests sur appareil restent à réaliser.
 
 ## Confidentialité
 Les données personnelles, photos et enregistrements vocaux doivent rester locales par défaut. Ne jamais ajouter de clés privées, mots de passe, keystore ou jetons d'accès au dépôt.
