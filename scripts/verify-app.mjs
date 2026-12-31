@@ -72,4 +72,9 @@ assert.ok(script.includes('window.NativeAuth.authenticateBiometric') && script.i
 assert.ok(java.includes('extends Activity') && java.includes('android.hardware.biometrics.BiometricPrompt') && java.includes('new AuthBridge()') && java.includes('FingerprintManager'), 'Native Android biometric prompt and bridge must be present.');
 assert.ok(!gradle.includes('androidx.biometric:biometric') && manifest.includes('android.permission.USE_BIOMETRIC'), 'Native biometric integration must not add conflicting Kotlin dependencies.');
 assert.ok(!html.includes('localStorage'), 'App data and license/PIN records must not use localStorage.');
-console.log('PASS: illustrations, IndexedDB, backups, AppForge V3 licensing, D1 sync, 48h offline, read-only, PIN, and biometrics.');
+assert.ok(html.includes('backupEncryptionEnabled'), 'Optional external backup encryption control must be present.');
+assert.ok(script.includes("format:'appforge-encrypted-backup-v1'") && script.includes("name:'AES-GCM'"), 'External backups must support AES-GCM encryption.');
+assert.ok(script.includes("kdf:'PBKDF2-SHA256'") && script.includes('iterations=180000'), 'Backup encryption must use salted PBKDF2 key derivation.');
+assert.ok(script.includes('decryptBackupPayload(data,password)'), 'Encrypted backups must be decryptable during import.');
+assert.ok(script.includes('Elle ne sera pas enregistrée.'), 'Backup passphrases must not be stored.');
+console.log('PASS: illustrations, IndexedDB, encrypted backups, AppForge V3, D1 sync, 48h offline, read-only, PIN, biometrics, and navigation.');
