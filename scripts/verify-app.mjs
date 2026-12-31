@@ -44,6 +44,10 @@ assert.ok(html.includes('Cloud AppForge V3'), 'AppForge cloud status must be vis
 assert.ok(html.includes('licenseStatus') && html.includes('CAPILLAIRE'), 'Pending product registration must be disclosed.');
 assert.ok(!html.includes('cloudEndpoint') && !html.includes('cloudSecret'), 'The app must not request manual cloud credentials.');
 assert.ok(html.includes('Made in Madagascar') && html.includes('lalainaadclick@gmail.com'), 'About and support information must be present.');
+const mobileNav = html.match(/<nav class="mobile-nav"[\\s\\S]*?<\\/nav>/);
+assert.ok(mobileNav, 'Mobile navigation must exist.');
+assert.equal((mobileNav[0].match(/<button/g) || []).length, 5, 'Mobile navigation must contain exactly five primary items.');
+assert.ok(html.includes('id="menuToggle"') && html.includes('id="menuBackdrop"'), 'Hamburger menu must expose secondary pages on mobile.');
 assert.ok(html.includes('Essai gratuit de 7 jours') && html.includes('J’ai un code de licence'), 'First launch must require one of the two license choices.');
 assert.ok(script.includes("APPFORGE_API='https://appforge-license-api.lalainaadclick.workers.dev'") && script.includes("APPFORGE_PRODUCT='CAPILLAIRE'"), 'AppForge Worker and product ID must be configured.');
 assert.ok(script.includes("'/v1/trial'") && script.includes("'/v1/activate'") && script.includes("'/v1/status'"), 'Trial, activation, and status routes must be connected.');
