@@ -1,4 +1,4 @@
-<!-- AppForge build sync check 1.0.6 -->
+<!-- AppForge build sync check 1.0.8 -->
 <!doctype html>
 <html lang="fr">
 <head>
@@ -194,6 +194,18 @@ body.read-only [data-edit],body.read-only [data-done-for],body.read-only #addAff
 </div>
 <div id="modal" class="modal hidden"><div class="modal-card"><div class="modal-head"><h3 id="modalTitle">Ajouter</h3><button class="icon-btn" id="closeModal">✕</button></div><div id="modalContent"></div></div></div>
 <div id="toast" class="toast"></div>
+<script>
+(function(){
+  function report(message){
+    var el=document.getElementById('licenseGateStatus');
+    if(el){el.textContent='Erreur de démarrage JavaScript : '+String(message||'erreur inconnue');el.style.color='#b44c47';}
+  }
+  var el=document.getElementById('licenseGateStatus');
+  if(el)el.textContent='Démarrage JavaScript…';
+  window.addEventListener('error',function(e){report((e.message||'Erreur JavaScript')+' — '+(e.filename||'')+':'+(e.lineno||0));});
+  window.addEventListener('unhandledrejection',function(e){var r=e.reason;report(r&&r.message?r.message:String(r||'promesse rejetée'));});
+})();
+</script>
 <script>
 const DB_NAME='foi-suivi-db', DB_VERSION=1, STORE='items';
 let licenseMode='locked', licenseRecord=null, installationId='';
